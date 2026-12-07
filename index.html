@@ -22,7 +22,7 @@ button,input{font:inherit}
 </head>
 <body>
 <style>
-#app{position:relative;max-width:430px;height:100%;margin:0 auto;display:flex;flex-direction:column;background:var(--bg)}
+#app{position:relative;max-width:430px;height:100vh;height:100dvh;height:var(--app-h,100dvh);margin:0 auto;display:flex;flex-direction:column;background:var(--bg)}
 header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 12px 14px;background:#fff;
   box-shadow:0 4px 0 #4b2c8c, 0 8px 0 #2a1a63}
 header h1{margin:0;font:400 11px/1.5 "Press Start 2P",monospace;color:#e2537f;text-shadow:2px 2px 0 #f6c3d6;white-space:nowrap}
@@ -479,12 +479,20 @@ function resize(){
   cv.width = Math.round(W*DPR); cv.height = Math.round(H*DPR);
   S = W / WORLD_W; worldH = H / S;
 }
-addEventListener('resize', resize);
+/* 카카오톡·인스타 앱 안 브라우저는 아래 도구막대가 화면을 가려서, 실제로 보이는 높이에 맞춤 */
+function fitViewport(){
+  const h = (window.visualViewport && visualViewport.height) || window.innerHeight;
+  document.documentElement.style.setProperty('--app-h', Math.round(h) + 'px');
+  resize(); liftTitle();
+}
+addEventListener('resize', fitViewport);
+if (window.visualViewport) visualViewport.addEventListener('resize', fitViewport);
+addEventListener('orientationchange', () => setTimeout(fitViewport, 300));
 
 /* ---------- 게임 시작/끝 ---------- */
 const pick = () => EMOJIS[Math.floor(Math.random()*EMOJIS.length)];
 function start(){
-  resize();
+  fitViewport();
   engine = Engine.create({ positionIterations: 12, velocityIterations: 10, enableSleeping: true });
   engine.gravity.y = 0.9;
   Matter.Events.on(engine, 'collisionStart', ev => {   // 닿는 순간 충격을 흡수
@@ -939,7 +947,7 @@ function buildIconRow(){
     row.appendChild(c);
   }
 }
-resize(); spritesReady.then(() => { EMOJIS.forEach(spriteFor); buildIconRow(); }); requestAnimationFrame(loop);
+fitViewport(); spritesReady.then(() => { EMOJIS.forEach(spriteFor); buildIconRow(); }); requestAnimationFrame(loop);
 }
 </script>
 </body>
