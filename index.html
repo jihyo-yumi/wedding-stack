@@ -544,9 +544,14 @@ addEventListener('keydown', ev => {
   if (ev.key === 'e' || ev.key === 'E') rotate(15);
   if (ev.key === ' ' || ev.key === 'ArrowDown'){ ev.preventDefault(); drop(); }
 });
-/* 처음엔 5m 선에서 떨어지고, 탑이 높아지면 탑 꼭대기보다 1.5m 위에서 떨어짐 */
+/* 탑이 높아지면 탑 꼭대기보다 1.5m 위에서 떨어짐 */
 let towerTop = 0;
-function spawnY(){ return Math.min(groundY - 500, towerTop - 150); }
+function spawnY(){
+  // 처음엔 5m 선에서 떨어짐. 단, 화면이 짧아서 5m 선과 받침대를 한 화면에 못 담으면
+  // 받침대가 보이도록 화면 위쪽(카운트다운 아래)에서 떨어뜨림
+  const first = Math.max(groundY - 500, 100);
+  return Math.min(first, towerTop - 150);
+}
 
 /* ---------- 회전: 누르면 15°, 꾹 누르면 계속 ---------- */
 let aimAngle = 0, rotDelay = null, rotTimer = null;
