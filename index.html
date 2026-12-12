@@ -464,7 +464,7 @@ function makeBody(e, x, y){
   const verts = sp.hull.map(p => ({ x: p[0]*k, y: p[1]*k }));
   const cen = Vertices.centre(verts);
   const b = Bodies.fromVertices(x, y, [verts], {
-    friction: WOBBLY[e] ? 0.5 : 0.8, frictionStatic: WOBBLY[e] ? 0.8 : 3, restitution: 0, density: 0.0018,
+    friction: WOBBLY[e] ? 0.6 : 0.9, frictionStatic: WOBBLY[e] ? 1 : 5, restitution: 0, density: 0.0018,
     frictionAir: 0.03, slop: 0.02
   });
   b.plugin = { e, sp, k, cx: cen.x, cy: cen.y, still: 0, counted: false, wobbly: !!WOBBLY[e] };
