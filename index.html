@@ -490,7 +490,14 @@ if (window.visualViewport) visualViewport.addEventListener('resize', fitViewport
 addEventListener('orientationchange', () => setTimeout(fitViewport, 300));
 
 /* ---------- 게임 시작/끝 ---------- */
-const pick = () => EMOJIS[Math.floor(Math.random()*EMOJIS.length)];
+/* 블록이 나올 확률: 하트·반지만 살짝 덜 나옴 (각 약 8.3%, 나머지 각 약 10.4%) */
+const PICK_W = { heart: 0.8, ring: 0.8 };
+const pick = () => {
+  const total = EMOJIS.reduce((t, k) => t + (PICK_W[k] ?? 1), 0);
+  let r = Math.random() * total;
+  for (const k of EMOJIS){ r -= PICK_W[k] ?? 1; if (r < 0) return k; }
+  return EMOJIS[EMOJIS.length - 1];
+};
 function start(){
   fitViewport();
   engine = Engine.create({ positionIterations: 12, velocityIterations: 10, enableSleeping: true });
