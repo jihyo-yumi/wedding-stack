@@ -188,7 +188,7 @@ header h1 span{display:block;color:#5b3fc4;text-shadow:2px 2px 0 #d9d0ff}
         <p class="warn2" id="warn" aria-live="polite"></p>
         <ol class="rank" id="rankList"></ol>
         <div class="pills2">
-          <button class="pill dark" id="homeBtn" style="--c:#0b0b14"><span>메인화면</span></button>
+          <button class="pill" id="retryBtn" style="--c:#abd38a"><span>다시하기</span></button>
           <button class="pill" id="msgBtn" style="--c:#dcc3ec"><span>축하메시지</span></button>
         </div>
         <p class="note2">지금 순위는 이 휴대폰에만 저장돼요</p>
@@ -929,7 +929,7 @@ $('tRank').addEventListener('click', () => {
   $('rankOv').hidden = false; $('rankClose').focus();
 });
 $('rankClose').addEventListener('click', () => { $('rankOv').hidden = true; $('tRank').focus(); });
-$('homeBtn').addEventListener('click', goHome);
+$('retryBtn').addEventListener('click', start);
 $('pHomeBtn').addEventListener('click', goHome);
 $('pRetryBtn').addEventListener('click', start);
 $('pauseBtn').addEventListener('click', () => {
