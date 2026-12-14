@@ -247,8 +247,8 @@ header h1 span{display:block;color:#5b3fc4;text-shadow:2px 2px 0 #d9d0ff}
 #title[hidden]{display:none}
 #art{position:relative;width:min(100%,56vh);width:min(100cqw,100cqh*9/16);aspect-ratio:9/16}
 #ovImg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none;-webkit-user-drag:none}
-#menuBtns{position:absolute;left:0;right:0;top:52%;display:flex;flex-direction:column;align-items:center;gap:4.4cqw;transform:translateY(calc(-.45*var(--lift,0px)))}   /* 문구와 신랑신부 사이 한가운데 */
-.imgbtn{position:relative;width:27%;aspect-ratio:370/90;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#menuBtns{position:absolute;left:0;right:0;top:51.2%;display:flex;flex-direction:column;align-items:center;gap:calc(3.4cqw + var(--lift,0px)*0.08);transform:translateY(calc(-.45*var(--lift,0px)))}   /* 문구와 신랑신부 사이 한가운데 */
+.imgbtn{position:relative;width:min(38%,calc(29% + var(--lift,0px)*0.16));aspect-ratio:370/90;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .imgbtn::before{content:"";position:absolute;inset:-4px -4px}   /* 손가락으로 누르기 쉽게 터치 영역 넓힘 */
 .imgbtn img{display:block;width:100%;height:100%;image-rendering:pixelated;pointer-events:none}
 .imgbtn:active img{transform:translateY(3px);filter:brightness(1.12)}
