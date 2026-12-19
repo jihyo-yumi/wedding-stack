@@ -388,7 +388,7 @@ const SPRITE_SRC = {
 };
 const EMOJIS = Object.keys(SPRITE_SRC);
 const WOBBLY = { heart: 1, ring: 1, dove: 1 };
-const FRIC = { heart: [0.68, 1.2], ring: [0.68, 1.2] };   // [미끄럼 마찰, 멈춰있을 때 마찰] 하트·반지만 살짝 더 높게   // 둥글거나 뾰족해서 잘 기우뚱거리는 블록
+const FRIC = { heart: [0.68, 1.2], ring: [0.68, 1.2], dove: [0.68, 1.2] };   // [미끄럼 마찰, 멈춰있을 때 마찰] 하트·반지·비둘기   // 둥글거나 뾰족해서 잘 기우뚱거리는 블록
 const SIZE_MUL = { cake: 1.1, ring: 0.95, heart: 0.95 };
 const spriteImgs = {};
 const spritesReady = Promise.all(EMOJIS.map(k => new Promise(res => {
@@ -491,8 +491,8 @@ if (window.visualViewport) visualViewport.addEventListener('resize', fitViewport
 addEventListener('orientationchange', () => setTimeout(fitViewport, 300));
 
 /* ---------- 게임 시작/끝 ---------- */
-/* 블록이 나올 확률: 하트·반지만 살짝 덜 나옴 (각 약 8.3%, 나머지 각 약 10.4%) */
-const PICK_W = { heart: 0.8, ring: 0.8 };
+/* 블록이 나올 확률: 하트·반지·비둘기만 살짝 덜 나옴 (각 약 8.5%, 나머지 각 약 10.6%) */
+const PICK_W = { heart: 0.8, ring: 0.8, dove: 0.8 };
 const pick = () => {
   const total = EMOJIS.reduce((t, k) => t + (PICK_W[k] ?? 1), 0);
   let r = Math.random() * total;
